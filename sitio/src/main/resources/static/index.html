@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demostración de Ciberseguridad Aplicada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body style="--acc: var(--teal)">
+
+<header class="cabecera">
+  <div class="izq">
+    <a class="marca inicio" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="#242b35" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z"/></svg></a>
+    <nav class="menu">
+      <a class="tab-nav" href="index.html">Inicio</a>
+      <a class="tab-nav" href="owasp.html">OWASP</a>
+      <a class="tab-nav" href="top10.html">Top 10</a>
+      <a class="tab-nav" href="cia.html">Tríada CID</a>
+      <a class="tab-nav" href="demostraciones.html#login">Acceso</a>
+      <a class="tab-nav" href="demostraciones.html#muro">Muro</a>
+      <a class="tab-nav" href="demostraciones.html#perfil">Perfil</a>
+      <a class="tab-nav" href="atacante.html">Atacante</a>
+      <a class="tab-nav" href="ia.html">IA</a>
+      <a class="tab-nav" href="casos.html">Casos</a>
+      <a class="tab-nav" href="mitos.html">Mitos</a>
+      <a class="tab-nav" href="tecnologias.html">Tecnologías</a>
+    </nav>
+  </div>
+  <div class="sesion" id="sesionGlobal"></div>
+</header>
+
+<section class="hero"><div class="hero-in">
+  <div>
+    <div class="eyebrow">Instituto Tecnológico de Sonora, Ciberseguridad Aplicada</div>
+    <div class="semestre">Semestre Agosto - Diciembre 2026</div>
+    <h1>Demostración de Ciberseguridad Aplicada</h1>
+    <p class="lead">Un recorrido por las principales vulnerabilidades web del OWASP Top 10,
+      cómo se explotan y cómo se corrigen, con demostraciones en vivo y casos reales.</p>
+    <div class="barra-color">
+      <i style="background:var(--teal)"></i><i style="background:var(--naranja)"></i>
+      <i style="background:var(--rojo-c)"></i><i style="background:var(--morado)"></i>
+      <i style="background:var(--verde-c)"></i><i style="background:var(--azul)"></i>
+    </div>
+  </div>
+  <div class="logo-hueco"><img src="./img/itson_logo.png" alt="Logo del Instituto Tecnológico de Sonora"></div>
+</div></section>
+
+<div class="contenido">
+  <div class="callout alerta" style="margin-top:26px">
+    <strong>Aviso:</strong> este sitio y sus demostraciones son vulnerables a propósito, con fines
+    educativos. Se usan en un entorno controlado y local. Úsese de forma ética y responsable,
+    nunca para atacar sistemas ajenos.
+  </div>
+</div>
+
+<section class="seccion"><div class="contenido">
+  <div class="eyebrow">Contenido</div>
+  <h2 style="margin:6px 0 20px; font-size:26px">Explora las secciones</h2>
+  <div class="toc">
+    <a href="owasp.html" style="border-left-color:var(--azul)">
+      <span class="num" style="color:var(--azul)">01</span>
+      <div><b>¿Qué es OWASP y el Top 10?</b><span class="sub">Qué es y cómo cambian las versiones con el tiempo.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="top10.html" style="border-left-color:var(--verde-c)">
+      <span class="num" style="color:var(--verde-c)">02</span>
+      <div><b>Visión del Top 10 2025</b><span class="sub">Las diez categorías, con una demostración gráfica.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="cia.html" style="border-left-color:var(--morado)">
+      <span class="num" style="color:var(--morado)">03</span>
+      <div><b>La tríada de la seguridad</b><span class="sub">Confidencialidad, integridad y disponibilidad.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="demostraciones.html" style="border-left-color:var(--teal)">
+      <span class="num" style="color:var(--teal)">04</span>
+      <div><b>Demostraciones en vivo</b><span class="sub">Las cuatro vulnerabilidades, vulnerables y corregidas.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="atacante.html" style="border-left-color:var(--rojo-c)">
+      <span class="num" style="color:var(--rojo-c)">05</span>
+      <div><b>Perspectiva del atacante</b><span class="sub">Reconocimiento, herramientas y su contraparte defensiva.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="ia.html" style="border-left-color:var(--naranja)">
+      <span class="num" style="color:var(--naranja)">06</span>
+      <div><b>La IA en los ataques recientes</b><span class="sub">Cómo ha aumentado y facilitado los ataques.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="casos.html" style="border-left-color:var(--rosa)">
+      <span class="num" style="color:var(--rosa)">07</span>
+      <div><b>Casos reales</b><span class="sub">Incidentes documentados en una línea de tiempo.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="mitos.html" style="border-left-color:var(--teal)">
+      <span class="num" style="color:var(--teal)">08</span>
+      <div><b>Mitos y datos de ciberseguridad</b><span class="sub">Lo que se cree contra lo que es.</span></div>
+      <span class="flecha">&#8594;</span></a>
+    <a href="tecnologias.html" style="border-left-color:var(--azul)">
+      <span class="num" style="color:var(--azul)">09</span>
+      <div><b>Tecnologías utilizadas</b><span class="sub">Qué usamos para el proyecto y para qué sirve.</span></div>
+      <span class="flecha">&#8594;</span></a>
+  </div>
+</div></section>
+
+<footer class="pie"><div class="pie-in">
+  <h4>Integrantes</h4>
+  <div class="pie-equipo">
+    <div class="pie-int"><div class="nombre">Alejandro Valdez Hermosillo</div><div class="idp">ID <b>00000253270</b></div></div>
+    <div class="pie-int"><div class="nombre">Camila Zubía Higuera</div><div class="idp">ID <b>00000244825</b></div></div>
+    <div class="pie-int"><div class="nombre">Yuri Germán García López</div><div class="idp">ID <b>00000252583</b></div></div>
+    <div class="pie-int"><div class="nombre">Manuel Romo López</div><div class="idp">ID <b>00000253080</b></div></div>
+  </div>
+  <div class="pie-meta"><b>Demostración de Ciberseguridad Aplicada</b>, Agosto - Diciembre 2026, Instituto Tecnológico de Sonora. Proyecto educativo; sitio vulnerable a propósito, para uso ético y responsable.</div>
+</div></footer>
+
+<script src="js/info.js"></script>
+<script src="js/sesion.js"></script>
+</body>
+</html>

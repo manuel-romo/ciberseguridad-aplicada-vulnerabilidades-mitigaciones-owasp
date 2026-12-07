@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La tríada de la seguridad</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body style="--acc: var(--morado)">
+
+<header class="cabecera">
+  <div class="izq">
+    <a class="marca inicio" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="#242b35" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z"/></svg></a>
+    <nav class="menu">
+      <a class="tab-nav" href="index.html">Inicio</a>
+      <a class="tab-nav" href="owasp.html">OWASP</a>
+      <a class="tab-nav" href="top10.html">Top 10</a>
+      <a class="tab-nav" href="cia.html">Tríada CID</a>
+      <a class="tab-nav" href="demostraciones.html#login">Acceso</a>
+      <a class="tab-nav" href="demostraciones.html#muro">Muro</a>
+      <a class="tab-nav" href="demostraciones.html#perfil">Perfil</a>
+      <a class="tab-nav" href="atacante.html">Atacante</a>
+      <a class="tab-nav" href="ia.html">IA</a>
+      <a class="tab-nav" href="casos.html">Casos</a>
+      <a class="tab-nav" href="mitos.html">Mitos</a>
+      <a class="tab-nav" href="tecnologias.html">Tecnologías</a>
+    </nav>
+  </div>
+  <div class="sesion" id="sesionGlobal"></div>
+</header>
+
+<header class="cabecera-pagina"><div class="cp-in">
+  <div class="cp-eyebrow">Sección 03</div>
+  <h1>La tríada de la seguridad</h1>
+  <p>No basta con que una aplicación funcione: hay que proteger tres propiedades de la información.</p>
+</div><div class="cp-num">03</div></header>
+<section class="seccion"><div class="contenido">
+  <p class="seccion-intro">Toda la seguridad gira alrededor de estas tres letras. Cada vulnerabilidad que
+    demostramos rompe una o varias. Da clic en cada pilar.</p>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--azul)">C</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--azul)">Confidencialidad</div>
+      <h3>Que la información solo la vea quien debe</h3>
+      <p>Se rompe cuando un atacante lee datos que no le corresponden.</p>
+      <span class="mas">Ver más +</span>
+      <div class="detalle">
+        <p>La inyección SQL deja leer la tabla de usuarios, el SSRF alcanza configuración interna y los errores mal manejados filtran detalles del sistema.</p>
+        <div class="rel"><a href="top10.html">Vulnerabilidades relacionadas</a><a href="casos.html">Casos reales</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--verde-c)">I</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--verde-c)">Integridad</div>
+      <h3>Que la información no se altere sin permiso</h3>
+      <p>Se rompe cuando un atacante modifica datos o inyecta contenido.</p>
+      <span class="mas">Ver más +</span>
+      <div class="detalle">
+        <p>Una inyección SQL puede modificar o borrar registros, y un XSS puede alterar lo que ve la víctima.</p>
+        <div class="rel"><a href="top10.html">Vulnerabilidades relacionadas</a><a href="casos.html">Casos reales</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--naranja)">D</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--naranja)">Disponibilidad</div>
+      <h3>Que la información esté accesible cuando se necesita</h3>
+      <p>Se rompe cuando un sistema se cae o se satura.</p>
+      <span class="mas">Ver más +</span>
+      <div class="detalle">
+        <p>Ataques de denegación de servicio que tumban el sitio, o errores no controlados que hacen caer el servidor.</p>
+        <div class="rel"><a href="top10.html">Vulnerabilidades relacionadas</a><a href="casos.html">Casos reales</a></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="pie"><div class="pie-in">
+  <h4>Integrantes</h4>
+  <div class="pie-equipo">
+    <div class="pie-int"><div class="nombre">Alejandro Valdez Hermosillo</div><div class="idp">ID <b>00000253270</b></div></div>
+    <div class="pie-int"><div class="nombre">Camila Zubía Higuera</div><div class="idp">ID <b>00000244825</b></div></div>
+    <div class="pie-int"><div class="nombre">Yuri Germán García López</div><div class="idp">ID <b>00000252583</b></div></div>
+    <div class="pie-int"><div class="nombre">Manuel Romo López</div><div class="idp">ID <b>00000253080</b></div></div>
+  </div>
+  <div class="pie-meta"><b>Demostración de Ciberseguridad Aplicada</b>, Agosto - Diciembre 2026, Instituto Tecnológico de Sonora. Proyecto educativo; sitio vulnerable a propósito, para uso ético y responsable.</div>
+</div></footer>
+
+<script src="js/info.js"></script>
+<script src="js/sesion.js"></script>
+</body>
+</html>

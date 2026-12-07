@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnologías utilizadas | Ciberseguridad Aplicada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body style="--acc: var(--azul)">
+
+<header class="cabecera">
+  <div class="izq">
+    <a class="marca inicio" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="#242b35" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z"/></svg></a>
+    <nav class="menu">
+      <a class="tab-nav" href="index.html">Inicio</a>
+      <a class="tab-nav" href="owasp.html">OWASP</a>
+      <a class="tab-nav" href="top10.html">Top 10</a>
+      <a class="tab-nav" href="cia.html">Tríada CID</a>
+      <a class="tab-nav" href="demostraciones.html#login">Acceso</a>
+      <a class="tab-nav" href="demostraciones.html#muro">Muro</a>
+      <a class="tab-nav" href="demostraciones.html#perfil">Perfil</a>
+      <a class="tab-nav" href="atacante.html">Atacante</a>
+      <a class="tab-nav" href="ia.html">IA</a>
+      <a class="tab-nav" href="casos.html">Casos</a>
+      <a class="tab-nav" href="mitos.html">Mitos</a>
+      <a class="tab-nav" href="tecnologias.html">Tecnologías</a>
+    </nav>
+  </div>
+  <div class="sesion" id="sesionGlobal"></div>
+</header>
+
+<header class="cabecera-pagina"><div class="cp-in">
+  <div class="cp-eyebrow">Sección 09</div>
+  <h1>Tecnologías utilizadas</h1>
+  <p>Con qué construimos el proyecto y para qué sirve cada pieza.</p>
+</div><div class="cp-num">09</div></header>
+<section class="seccion"><div class="contenido">
+  <p class="seccion-intro">Elegimos herramientas estándar de la industria. Cada una cumple un papel
+    concreto en la demostración.</p>
+  <div class="callout"><strong>Java 21 y Spring Boot</strong> forman el backend y la API. Contienen la lógica de las demos, tanto la versión vulnerable como la corregida.</div>
+  <div class="callout"><strong>Base de datos MySQL</strong> guarda los datos. Es donde se aprecia la inyección SQL, en la diferencia entre pegar texto en la consulta o usar parámetros.</div>
+  <div class="callout"><strong>JDBC</strong> es la forma en que el backend habla con la base de datos.</div>
+  <div class="callout"><strong>Server-Sent Events</strong> envían eventos en tiempo real del backend al visualizador, para animar lo que ocurre en cada paso.</div>
+  <div class="callout"><strong>HTML, CSS y JavaScript</strong> son el frontend de las demos y todo este sitio informativo, sin frameworks.</div>
+  <div class="callout"><strong>SVG y transiciones CSS</strong> forman la animación del visualizador, con la cámara, el zoom y el paquete en movimiento, sin librerías externas.</div>
+  <div class="callout"><strong>IntelliJ IDEA y Maven</strong> son el entorno de desarrollo y el manejo de las dependencias del proyecto.</div>
+  <div class="callout"><strong>La política de mismo origen</strong> evita tener que abrir CORS. El frontend lo sirve el mismo Spring Boot que la API, y el navegador bloquea las peticiones de otros sitios.</div>
+</div></section>
+
+<footer class="pie"><div class="pie-in">
+  <h4>Integrantes</h4>
+  <div class="pie-equipo">
+    <div class="pie-int"><div class="nombre">Alejandro Valdez Hermosillo</div><div class="idp">ID <b>00000253270</b></div></div>
+    <div class="pie-int"><div class="nombre">Camila Zubía Higuera</div><div class="idp">ID <b>00000244825</b></div></div>
+    <div class="pie-int"><div class="nombre">Yuri Germán García López</div><div class="idp">ID <b>00000252583</b></div></div>
+    <div class="pie-int"><div class="nombre">Manuel Romo López</div><div class="idp">ID <b>00000253080</b></div></div>
+  </div>
+  <div class="pie-meta"><b>Demostración de Ciberseguridad Aplicada</b>, Agosto - Diciembre 2026, Instituto Tecnológico de Sonora. Proyecto educativo; sitio vulnerable a propósito, para uso ético y responsable.</div>
+</div></footer>
+
+<script src="js/info.js"></script>
+
+<script src="js/sesion.js"></script>
+</body>
+</html>

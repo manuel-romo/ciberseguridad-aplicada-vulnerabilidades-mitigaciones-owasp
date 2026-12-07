@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo atacarían este sistema | Ciberseguridad Aplicada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body style="--acc: var(--rojo-c)">
+
+<header class="cabecera">
+  <div class="izq">
+    <a class="marca inicio" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="#242b35" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z"/></svg></a>
+    <nav class="menu">
+      <a class="tab-nav" href="index.html">Inicio</a>
+      <a class="tab-nav" href="owasp.html">OWASP</a>
+      <a class="tab-nav" href="top10.html">Top 10</a>
+      <a class="tab-nav" href="cia.html">Tríada CID</a>
+      <a class="tab-nav" href="demostraciones.html#login">Acceso</a>
+      <a class="tab-nav" href="demostraciones.html#muro">Muro</a>
+      <a class="tab-nav" href="demostraciones.html#perfil">Perfil</a>
+      <a class="tab-nav" href="atacante.html">Atacante</a>
+      <a class="tab-nav" href="ia.html">IA</a>
+      <a class="tab-nav" href="casos.html">Casos</a>
+      <a class="tab-nav" href="mitos.html">Mitos</a>
+      <a class="tab-nav" href="tecnologias.html">Tecnologías</a>
+    </nav>
+  </div>
+  <div class="sesion" id="sesionGlobal"></div>
+</header>
+
+<header class="cabecera-pagina"><div class="cp-in">
+  <div class="cp-eyebrow">Sección 05</div>
+  <h1>Cómo atacarían este sistema</h1>
+  <p>Qué ocurriría si esta aplicación se publicara tal cual en un servidor real, cómo se encadenan sus fallos y cómo se protege por capas.</p>
+</div><div class="cp-num">05</div></header>
+
+<section class="seccion"><div class="contenido">
+
+  <div class="eyebrow">Escenario real de despliegue</div>
+  <h2 style="margin:6px 0 10px">Qué vería un atacante desde Internet</h2>
+  <p class="seccion-intro">En un servidor en producción, el atacante no tiene acceso físico ni a tu red local. Solo vería lo que queda expuesto públicamente, como la aplicación web en el puerto <code>8080</code>. El servicio interno, en el puerto <code>9000</code>, viviría detrás de un firewall sin acceso directo, y el buzón de recolección, el equivalente al <code>9090</code>, correría en un servidor externo bajo control del propio atacante.</p>
+
+  <div class="eyebrow" style="margin-top:32px">Cadena de ataque</div>
+  <h2 style="margin:6px 0 10px">Cómo explotarían este sistema paso a paso</h2>
+  <p class="seccion-intro">Un atacante real no prueba vulnerabilidades aisladas. Primero recolecta información, usa las pistas que el servidor filtra y encadena varios fallos para escalar su acceso.</p>
+
+  <div style="display:grid;gap:14px">
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>1. Reconocimiento externo y mapeo de la API.</strong>
+      Con <strong>Nmap</strong> o buscadores como <strong>Shodan</strong> detectaría la IP, el servidor Spring Boot expuesto en el puerto <code>8080</code> y si el puerto <code>9000</code> quedó abierto por descuido. Además, inspeccionando el código público del navegador, <code>api.js</code> y <code>app.js</code>, obtendría todas las rutas del backend y vería que el token de sesión se guarda en <code>localStorage</code>. Con herramientas de descubrimiento de rutas como <strong>ffuf</strong> o <strong>Gobuster</strong> encontraría endpoints no visibles en el menú, como <code>/api/eventos</code> sin autenticación.
+    </div>
+
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>2. Obtención de pistas mediante errores, el llamado fingerprinting.</strong>
+      Usando <strong>Burp Suite</strong> u <strong>OWASP ZAP</strong> como proxy, enviaría datos malformados, por ejemplo comillas, texto en campos numéricos o JSON roto. Al recibir el <em>stack trace</em> completo, confirmaría la versión de Java y Spring, el motor de base de datos, los nombres de tablas y la estructura interna del código, dejando de atacar a ciegas.
+    </div>
+
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>3. Acceso inicial y robo de datos con SQLi, XSS y abuso de API.</strong>
+      Con <strong>sqlmap</strong> automatizaría la inyección SQL para volcar toda la base de datos y llevarse contraseñas almacenadas en texto plano. En paralelo, publicaría un script XSS persistente en el muro, y cada usuario o administrador que abra la página enviaría silenciosamente su token de sesión al servidor externo del atacante. También podría espiar el flujo <code>/api/eventos</code> en tiempo real, ya que ese endpoint no exige autenticación.
+    </div>
+
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>4. Pivoteo hacia la red privada con SSRF.</strong>
+      Aunque el puerto <code>9000</code> esté bloqueado por firewall, el campo de foto de perfil permite ordenar al servidor público que haga peticiones internas hacia <code>localhost</code> o la red privada. En un entorno de nube real como AWS, GCP o Azure, el objetivo inmediato sería consultar el servicio de metadatos internos en <code>169.254.169.254</code> para robar credenciales temporales y tomar control de la cuenta completa.
+    </div>
+
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>5. Intercepción de tráfico si se publica sin HTTPS.</strong>
+      Si la aplicación opera sobre HTTP sin cifrar, un atacante ubicado en la misma red, como un Wi-Fi público o una red corporativa comprometida, usaría <strong>Wireshark</strong> junto con un ataque <em>Man in the Middle</em> para capturar credenciales, tokens y respuestas del API en texto claro.
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:36px">Arsenal dual</div>
+  <h2 style="margin:6px 0 10px">Las mismas herramientas sirven para atacar y para defender</h2>
+  <p class="seccion-intro">Una herramienta de seguridad no es buena ni mala por sí sola, depende de quién la ejecute y con qué autorización. Los atacantes las usan para explotar, y los equipos de seguridad, para encontrar los fallos antes del despliegue.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>Nmap y Shodan.</strong> Descubren puertos, servicios y versiones expuestas. En defensa, sirven para auditar la superficie pública y confirmar que solo los puertos necesarios son visibles.
+    </div>
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>OWASP ZAP y Burp Suite.</strong> Interceptan peticiones HTTP y prueban fallos como SQLi, XSS o SSRF. En defensa, permiten auditar la aplicación de forma manual o automatizada antes de pasar a producción.
+    </div>
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>sqlmap y ffuf.</strong> Automatizan la detección de inyecciones SQL y rutas ocultas. En defensa, validan que los filtros, las consultas parametrizadas y los controles de acceso resistan pruebas masivas.
+    </div>
+    <div class="callout" style="border-left-color:var(--rojo-c)">
+      <strong>Wireshark.</strong> Analiza el tráfico de red paquete por paquete. En defensa, ayuda a verificar que el tráfico viaje cifrado con TLS y a detectar exfiltraciones o conexiones anómalas.
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:36px">Defensa en profundidad</div>
+  <h2 style="margin:6px 0 10px">Cómo proteger este sistema en producción</h2>
+  <p class="seccion-intro">En un entorno real nunca se confía en una sola barrera. La seguridad se diseña por capas para que, si un control falla, el siguiente contenga el impacto.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+    <div class="callout" style="border-left-color:var(--verde-c)">
+      <strong>1. Red e infraestructura.</strong>
+      Colocar un <em>reverse proxy</em> como Nginx o Caddy con <strong>HTTPS obligatorio mediante TLS</strong> en el puerto <code>443</code>. Cerrar los puertos <code>8080</code> y <code>9000</code> al exterior mediante firewall para que solo acepten tráfico local o de red privada. En la nube, habilitar <strong>IMDSv2</strong> para bloquear el robo de metadatos por SSRF.
+    </div>
+
+    <div class="callout" style="border-left-color:var(--verde-c)">
+      <strong>2. Código y validación.</strong>
+      Usar siempre <strong>consultas parametrizadas</strong> contra SQLi, escapar toda salida en servidor y cliente junto con una cabecera <strong>CSP</strong> contra XSS, aplicar <strong>lista blanca de dominios y bloqueo de IPs privadas</strong> contra SSRF, y manejar excepciones de forma global devolviendo solo un código genérico como <code>ERR-500</code> mientras el detalle técnico queda en logs internos.
+    </div>
+
+    <div class="callout" style="border-left-color:var(--verde-c)">
+      <strong>3. Sesiones, credenciales y API.</strong>
+      Almacenar contraseñas con algoritmos robustos como <strong>Argon2 o bcrypt</strong>, nunca en texto plano. Guardar sesiones en cookies con banderas <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code> en lugar de <code>localStorage</code>. Restringir <strong>CORS</strong> únicamente al dominio legítimo y eliminar o proteger endpoints internos como <code>/api/eventos</code>.
+    </div>
+
+    <div class="callout" style="border-left-color:var(--verde-c)">
+      <strong>4. Perímetro, privilegios y monitoreo.</strong>
+      Implementar un <strong>WAF</strong> y <em>rate limiting</em> en el inicio de sesión para frenar ataques automatizados. Aplicar <strong>menor privilegio</strong>, con el usuario de base de datos y el proceso Java sin permisos <code>root</code>, mantener dependencias actualizadas y centralizar logs con alertas ante picos de errores <code>500</code> o peticiones salientes inusuales.
+    </div>
+  </div>
+
+</div></section>
+
+<footer class="pie"><div class="pie-in">
+  <h4>Integrantes</h4>
+  <div class="pie-equipo">
+    <div class="pie-int"><div class="nombre">Alejandro Valdez Hermosillo</div><div class="idp">ID <b>00000253270</b></div></div>
+    <div class="pie-int"><div class="nombre">Camila Zubía Higuera</div><div class="idp">ID <b>00000244825</b></div></div>
+    <div class="pie-int"><div class="nombre">Yuri Germán García López</div><div class="idp">ID <b>00000252583</b></div></div>
+    <div class="pie-int"><div class="nombre">Manuel Romo López</div><div class="idp">ID <b>00000253080</b></div></div>
+  </div>
+  <div class="pie-meta"><b>Demostración de Ciberseguridad Aplicada</b>, Agosto - Diciembre 2026, Instituto Tecnológico de Sonora. Proyecto educativo; sitio vulnerable a propósito, para uso ético y responsable.</div>
+</div></footer>
+
+<script src="js/sesion.js"></script>
+<script src="js/info.js"></script>
+
+</body>
+</html>

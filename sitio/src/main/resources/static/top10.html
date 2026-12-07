@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visión del Top 10 2025 | Ciberseguridad Aplicada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body style="--acc: var(--verde-c)">
+
+<header class="cabecera">
+  <div class="izq">
+    <a class="marca inicio" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="#242b35" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z"/></svg></a>
+    <nav class="menu">
+      <a class="tab-nav" href="index.html">Inicio</a>
+      <a class="tab-nav" href="owasp.html">OWASP</a>
+      <a class="tab-nav" href="top10.html">Top 10</a>
+      <a class="tab-nav" href="cia.html">Tríada CID</a>
+      <a class="tab-nav" href="demostraciones.html#login">Acceso</a>
+      <a class="tab-nav" href="demostraciones.html#muro">Muro</a>
+      <a class="tab-nav" href="demostraciones.html#perfil">Perfil</a>
+      <a class="tab-nav" href="atacante.html">Atacante</a>
+      <a class="tab-nav" href="ia.html">IA</a>
+      <a class="tab-nav" href="casos.html">Casos</a>
+      <a class="tab-nav" href="mitos.html">Mitos</a>
+      <a class="tab-nav" href="tecnologias.html">Tecnologías</a>
+    </nav>
+  </div>
+  <div class="sesion" id="sesionGlobal"></div>
+</header>
+
+<header class="cabecera-pagina"><div class="cp-in">
+  <div class="cp-eyebrow">Sección 02</div>
+  <h1>Visión del Top 10 2025</h1>
+  <p>Las diez categorías de riesgo más críticas en aplicaciones web, en su edición más reciente.</p>
+</div><div class="cp-num">02</div></header>
+<section class="seccion"><div class="contenido">
+  <p class="seccion-intro">Estas son las diez categorías de 2025, en orden. Marcamos las tres que este
+    proyecto demuestra en vivo.</p>
+  <div style="border-top:1px solid var(--borde)">
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--rojo-c)">A01</div>
+      <div><b style="font-size:17px">Pérdida de control de acceso</b><span style="font-size:12px;color:#fff;background:var(--acc);padding:2px 9px;border-radius:10px;margin-left:8px">demostrada</span><div style="color:var(--tenue);font-size:16px;margin-top:3px">Un usuario llega a datos o acciones que no son suyos. Ahora incluye el SSRF.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--naranja)">A02</div>
+      <div><b style="font-size:17px">Configuración de seguridad incorrecta</b><div style="color:var(--tenue);font-size:16px;margin-top:3px">Valores por defecto inseguros, paneles expuestos, errores demasiado detallados.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--amarillo)">A03</div>
+      <div><b style="font-size:17px">Fallas en la cadena de suministro</b><div style="color:var(--tenue);font-size:16px;margin-top:3px">Dependencias, librerías o sistemas de compilación comprometidos o vulnerables.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--verde-c)">A04</div>
+      <div><b style="font-size:17px">Fallas criptográficas</b><div style="color:var(--tenue);font-size:16px;margin-top:3px">Cifrado débil, ausente o mal usado para proteger datos sensibles.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--teal)">A05</div>
+      <div><b style="font-size:17px">Inyección</b><span style="font-size:12px;color:#fff;background:var(--acc);padding:2px 9px;border-radius:10px;margin-left:8px">demostrada</span><div style="color:var(--tenue);font-size:16px;margin-top:3px">Entrada no confiable que se ejecuta como consulta, comando o script, por ejemplo SQL o XSS.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--azul)">A06</div>
+      <div><b style="font-size:17px">Diseño inseguro</b><div style="color:var(--tenue);font-size:16px;margin-top:3px">El fallo está en el diseño, así que no se arregla con escribir mejor código.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--morado)">A07</div>
+      <div><b style="font-size:17px">Fallas de autenticación</b><div style="color:var(--tenue);font-size:16px;margin-top:3px">Problemas de login, sesiones y manejo de credenciales.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--rosa)">A08</div>
+      <div><b style="font-size:17px">Fallas de integridad de software y datos</b><div style="color:var(--tenue);font-size:16px;margin-top:3px">Actualizaciones o datos en los que se confía sin verificar.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--rojo-c)">A09</div>
+      <div><b style="font-size:17px">Fallas de registro y alertas</b><div style="color:var(--tenue);font-size:16px;margin-top:3px">No se guarda ni se vigila lo suficiente para detectar un ataque.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--borde)">
+      <div style="font-size:20px;font-weight:700;color:var(--naranja)">A10</div>
+      <div><b style="font-size:17px">Manejo inadecuado de condiciones excepcionales</b><span style="font-size:12px;color:#fff;background:var(--acc);padding:2px 9px;border-radius:10px;margin-left:8px">demostrada</span><div style="color:var(--tenue);font-size:16px;margin-top:3px">Errores mal manejados que filtran información o tumban el sistema.</div></div>
+    </div>
+  </div>
+  <div style="margin-top:40px">
+    <div class="eyebrow">Por qué importa</div>
+    <h2 style="margin:6px 0 14px">El costo de fallar</h2>
+    <div class="grafico">
+      <h3>Costo promedio de una brecha de datos en 2025</h3>
+      <p class="fuente">En millones de dólares. Datos de IBM, Cost of a Data Breach 2025.</p>
+      <div id="barras"></div>
+    </div>
+    <p class="nota"><strong>Fuentes consultadas.</strong>
+      <a href="https://www.ibm.com/reports/data-breach" target="_blank">IBM Cost of a Data Breach 2025</a>
+      y <a href="https://owasp.org/Top10/2025/" target="_blank">owasp.org/Top10/2025</a></p>
+  </div>
+</div></section>
+
+<footer class="pie"><div class="pie-in">
+  <h4>Integrantes</h4>
+  <div class="pie-equipo">
+    <div class="pie-int"><div class="nombre">Alejandro Valdez Hermosillo</div><div class="idp">ID <b>00000253270</b></div></div>
+    <div class="pie-int"><div class="nombre">Camila Zubía Higuera</div><div class="idp">ID <b>00000244825</b></div></div>
+    <div class="pie-int"><div class="nombre">Yuri Germán García López</div><div class="idp">ID <b>00000252583</b></div></div>
+    <div class="pie-int"><div class="nombre">Manuel Romo López</div><div class="idp">ID <b>00000253080</b></div></div>
+  </div>
+  <div class="pie-meta"><b>Demostración de Ciberseguridad Aplicada</b>, Agosto - Diciembre 2026, Instituto Tecnológico de Sonora. Proyecto educativo; sitio vulnerable a propósito, para uso ético y responsable.</div>
+</div></footer>
+
+<script src="js/info.js"></script>
+<script>
+  barras('barras', [
+    { etq: 'Global (promedio)', valor: 4.44, color: '#17a2a0' },
+    { etq: 'Estados Unidos',    valor: 10.22, color: '#e4572e' },
+    { etq: 'Sector salud',      valor: 7.42, color: '#f08a24' },
+    { etq: 'Sector financiero', valor: 5.56, color: '#7b5ea7' },
+  ]);
+</script>
+<script src="js/sesion.js"></script>
+</body>
+</html>

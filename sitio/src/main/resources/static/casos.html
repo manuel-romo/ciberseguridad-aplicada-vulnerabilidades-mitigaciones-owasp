@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casos reales | Ciberseguridad Aplicada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body style="--acc: var(--rosa)">
+
+<header class="cabecera">
+  <div class="izq">
+    <a class="marca inicio" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="#242b35" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z"/></svg></a>
+    <nav class="menu">
+      <a class="tab-nav" href="index.html">Inicio</a>
+      <a class="tab-nav" href="owasp.html">OWASP</a>
+      <a class="tab-nav" href="top10.html">Top 10</a>
+      <a class="tab-nav" href="cia.html">Tríada CID</a>
+      <a class="tab-nav" href="demostraciones.html#login">Acceso</a>
+      <a class="tab-nav" href="demostraciones.html#muro">Muro</a>
+      <a class="tab-nav" href="demostraciones.html#perfil">Perfil</a>
+      <a class="tab-nav" href="atacante.html">Atacante</a>
+      <a class="tab-nav" href="ia.html">IA</a>
+      <a class="tab-nav" href="casos.html">Casos</a>
+      <a class="tab-nav" href="mitos.html">Mitos</a>
+      <a class="tab-nav" href="tecnologias.html">Tecnologías</a>
+    </nav>
+  </div>
+  <div class="sesion" id="sesionGlobal"></div>
+</header>
+
+<header class="cabecera-pagina"><div class="cp-in">
+  <div class="cp-eyebrow">Sección 07</div>
+  <h1>Casos reales</h1>
+  <p>Incidentes documentados que muestran estas vulnerabilidades causando daño real, en una línea de tiempo.</p>
+</div><div class="cp-num">07</div></header>
+<section class="seccion"><div class="contenido">
+  <p class="seccion-intro">No son ejemplos de laboratorio, sino brechas reales que costaron dinero,
+    multas y datos de millones de personas.</p>
+  <div class="linea">
+    <div class="caso izq">
+      <div class="caso-img">Imagen</div>
+      <div class="caso-txt">
+        <div class="fecha">2015, Reino Unido</div>
+        <h3>TalkTalk, inyección SQL</h3>
+        <p>Unos atacantes explotaron una inyección SQL en páginas antiguas sin actualizar y robaron datos de 156,959 clientes. El regulador británico impuso una multa récord de 400,000 libras, y la empresa había ignorado dos avisos previos del mismo fallo.</p>
+        <span class="etq-tipo">Inyección SQL, A05</span>
+      </div>
+    </div>
+    <div class="caso der">
+      <div class="caso-img">Imagen</div>
+      <div class="caso-txt">
+        <div class="fecha">2018, Reino Unido</div>
+        <h3>British Airways, script malicioso</h3>
+        <p>El grupo Magecart modificó un archivo JavaScript del sitio para robar los datos de tarjeta de unos 380,000 clientes mientras pagaban. Terminó en una multa de 20 millones de libras.</p>
+        <span class="etq-tipo">Inyección de script, A05</span>
+      </div>
+    </div>
+    <div class="caso izq">
+      <div class="caso-img">Imagen</div>
+      <div class="caso-txt">
+        <div class="fecha">2019, Estados Unidos</div>
+        <h3>Capital One, SSRF</h3>
+        <p>Mediante Server-Side Request Forgery, el atacante logró que un firewall mal configurado consultara el servicio interno de metadatos de AWS, obtuvo credenciales y extrajo datos de más de 100 millones de personas.</p>
+        <span class="etq-tipo">Control de acceso y SSRF, A01</span>
+      </div>
+    </div>
+    <div class="caso der">
+      <div class="caso-img">Imagen</div>
+      <div class="caso-txt">
+        <div class="fecha">2025, global</div>
+        <h3>Primer ataque orquestado por IA</h3>
+        <p>Anthropic documentó el primer ciberataque a gran escala ejecutado casi por completo por una IA. Un grupo con respaldo estatal manipuló su herramienta de programación para atacar a decenas de organizaciones, con la IA haciendo del 80 al 90 por ciento del trabajo.</p>
+        <span class="etq-tipo">La IA como nuevo factor</span>
+      </div>
+    </div>
+  </div>
+  <p class="nota"><strong>Fuentes consultadas.</strong>
+    <a href="https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded" target="_blank">ICO sobre TalkTalk</a>,
+    <a href="https://en.wikipedia.org/wiki/British_Airways_data_breach" target="_blank">British Airways</a>,
+    <a href="https://www.fastly.com/blog/preventing-server-side-request-forgery-ssrf" target="_blank">Capital One y el SSRF</a> y
+    <a href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank">Anthropic</a></p>
+</div></section>
+
+<footer class="pie"><div class="pie-in">
+  <h4>Integrantes</h4>
+  <div class="pie-equipo">
+    <div class="pie-int"><div class="nombre">Alejandro Valdez Hermosillo</div><div class="idp">ID <b>00000253270</b></div></div>
+    <div class="pie-int"><div class="nombre">Camila Zubía Higuera</div><div class="idp">ID <b>00000244825</b></div></div>
+    <div class="pie-int"><div class="nombre">Yuri Germán García López</div><div class="idp">ID <b>00000252583</b></div></div>
+    <div class="pie-int"><div class="nombre">Manuel Romo López</div><div class="idp">ID <b>00000253080</b></div></div>
+  </div>
+  <div class="pie-meta"><b>Demostración de Ciberseguridad Aplicada</b>, Agosto - Diciembre 2026, Instituto Tecnológico de Sonora. Proyecto educativo; sitio vulnerable a propósito, para uso ético y responsable.</div>
+</div></footer>
+
+<script src="js/info.js"></script>
+
+<script src="js/sesion.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitos y datos | Ciberseguridad Aplicada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body style="--acc: var(--teal)">
+
+<header class="cabecera">
+  <div class="izq">
+    <a class="marca inicio" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="#242b35" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z"/></svg></a>
+    <nav class="menu">
+      <a class="tab-nav" href="index.html">Inicio</a>
+      <a class="tab-nav" href="owasp.html">OWASP</a>
+      <a class="tab-nav" href="top10.html">Top 10</a>
+      <a class="tab-nav" href="cia.html">Tríada CID</a>
+      <a class="tab-nav" href="demostraciones.html#login">Acceso</a>
+      <a class="tab-nav" href="demostraciones.html#muro">Muro</a>
+      <a class="tab-nav" href="demostraciones.html#perfil">Perfil</a>
+      <a class="tab-nav" href="atacante.html">Atacante</a>
+      <a class="tab-nav" href="ia.html">IA</a>
+      <a class="tab-nav" href="casos.html">Casos</a>
+      <a class="tab-nav" href="mitos.html">Mitos</a>
+      <a class="tab-nav" href="tecnologias.html">Tecnologías</a>
+    </nav>
+  </div>
+  <div class="sesion" id="sesionGlobal"></div>
+</header>
+
+<header class="cabecera-pagina"><div class="cp-in">
+  <div class="cp-eyebrow">Sección 08</div>
+  <h1>Mitos y datos de ciberseguridad</h1>
+  <p>Ideas muy repetidas que dan una falsa sensación de seguridad. Da clic en cada una para ver la realidad.</p>
+</div><div class="cp-num">08</div></header>
+<section class="seccion"><div class="contenido">
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>Mi sitio es muy pequeño, nadie me va a atacar.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> la mayoría de los ataques son automatizados. Hay bots escaneando internet sin parar en busca de cualquier sistema vulnerable, sin importar su tamaño ni su fama.</p></div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>Con HTTPS y el candadito ya estoy seguro.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> HTTPS solo cifra el tránsito entre el navegador y el servidor. No protege contra inyección, XSS, mala configuración ni contraseñas débiles.</p></div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>El antivirus me protege de todo.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> el antivirus ayuda contra ciertos programas maliciosos, pero no cubre los fallos de una aplicación web ni el engaño a las personas.</p></div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>La seguridad es asunto del equipo de redes, no del programador.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> la seguridad empieza en el código. El desarrollador es la primera línea de defensa, y una sola línea mal escrita abre la puerta.</p></div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>Si nunca me han hackeado, es que estoy seguro.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> muchas brechas tardan meses en descubrirse. En 2025 el promedio para identificar y contener una fue de 241 días, según IBM. No notar nada no significa estar a salvo.</p></div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>La IA solo sirve para defenderse.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> también la usan los atacantes. En 2025 el 16 por ciento de las brechas ya involucraban a atacantes usando IA, según IBM.</p></div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>Uso Linux, así que soy inmune a los virus y al malware.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> ningún sistema es inmune. Linux recibe menos ataques que Windows, pero existe malware para Linux (rootkits, troyanos), amenazas multiplataforma y campañas dirigidas a servidores Linux. Además, el phishing y los sitios falsos engañan a la persona sin importar el sistema operativo.</p></div>
+    </div>
+  </div>
+  <div class="pilar" onclick="toggle(this)">
+    <div class="letra" style="background:var(--rosa)">!</div>
+    <div class="p-txt">
+      <div class="eyebrow" style="color:var(--rosa)">Mito</div>
+      <h3>Tengo iPhone (o Mac); los productos Apple no se infectan.</h3>
+      <span class="mas">Ver la realidad +</span>
+      <div class="detalle"><p><strong>En realidad,</strong> más seguro no significa inmune. iOS bloquea la mayoría del malware, pero ha sido blanco de spyware de día cero como Pegasus, y el phishing, los perfiles de configuración maliciosos y el robo de la cuenta de Apple afectan a cualquiera. El propio Apple dejó de anunciar que "no le dan virus de PC".</p></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="pie"><div class="pie-in">
+  <h4>Integrantes</h4>
+  <div class="pie-equipo">
+    <div class="pie-int"><div class="nombre">Alejandro Valdez Hermosillo</div><div class="idp">ID <b>00000253270</b></div></div>
+    <div class="pie-int"><div class="nombre">Camila Zubía Higuera</div><div class="idp">ID <b>00000244825</b></div></div>
+    <div class="pie-int"><div class="nombre">Yuri Germán García López</div><div class="idp">ID <b>00000252583</b></div></div>
+    <div class="pie-int"><div class="nombre">Manuel Romo López</div><div class="idp">ID <b>00000253080</b></div></div>
+  </div>
+  <div class="pie-meta"><b>Demostración de Ciberseguridad Aplicada</b>, Agosto - Diciembre 2026, Instituto Tecnológico de Sonora. Proyecto educativo; sitio vulnerable a propósito, para uso ético y responsable.</div>
+</div></footer>
+
+<script src="js/info.js"></script>
+
+<script src="js/sesion.js"></script>
+</body>
+</html>

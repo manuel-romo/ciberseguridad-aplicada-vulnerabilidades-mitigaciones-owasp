@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Muro, versión segura</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 700px; margin: 24px auto; padding: 0 12px; }
+  textarea { width: 100%; font-family: monospace; }
+  .c { border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  button { margin: 4px 4px 4px 0; }
+  .et { color: #1e8449; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Muro, versión <span class="et">segura</span></h1>
+<p>Lee del endpoint que <b>escapa</b> el contenido en el servidor. Aunque esta
+página también use <code>innerHTML</code>, el payload llega convertido en texto
+y no se ejecuta.</p>
+
+<textarea id="txt" rows="3" placeholder="Escribe un comentario…"></textarea><br>
+<button onclick="preset(0)">Payload: robar token</button>
+<button onclick="preset(1)">Payload: desfigurar</button>
+<button onclick="publicar()">Publicar</button>
+
+<div id="muro"></div>
+
+<script>
+  // Token ficticio para esta página de prueba. Solo se crea si no existe uno, para no
+  // reemplazar la sesión iniciada en el sitio principal.
+  if (!localStorage.getItem('token')) localStorage.setItem('token', 'sesion-admin-abc123');
+
+  const PAYLOADS = [
+    `<img src=x onerror="alert('token robado: ' + localStorage.getItem('token'))">`,
+    `<img src=x onerror="document.body.style.background='crimson'">`
+  ];
+  const txt = document.getElementById('txt');
+  function preset(i) { txt.value = PAYLOADS[i]; }
+
+  async function publicar() {
+    await fetch('/api/publicaciones', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ autor: 'atacante', contenido: txt.value })
+    });
+    txt.value = '';
+    cargar();
+  }
+
+  async function cargar() {
+    // Mitigación: se consulta la versión segura del endpoint, que escapa los caracteres especiales
+    // del autor y del contenido en el servidor.
+    const lista = await (await fetch('/api/publicaciones/seguro')).json();
+    const muro = document.getElementById('muro');
+    muro.innerHTML = '';
+    for (const p of lista) {
+      const d = document.createElement('div');
+      d.className = 'c';
+      // El texto ya llega escapado, por lo que innerHTML lo muestra como texto y no lo ejecuta.
+      d.innerHTML = '<b>' + p.autor + ':</b> ' + p.contenido;
+      muro.appendChild(d);
+    }
+  }
+  cargar();
+</script>
+</body>
+</html>
