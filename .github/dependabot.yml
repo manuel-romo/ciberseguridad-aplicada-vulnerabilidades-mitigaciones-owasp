@@ -1,0 +1,53 @@
+# Dependabot: revisa dependencias y abre pull requests cuando hay versiones
+# con correcciones de seguridad. Cubre los tres modulos Maven y las acciones
+# de GitHub usadas en los flujos de trabajo.
+#
+# Relacionado con OWASP Top 10 A06, Vulnerable and Outdated Components.
+version: 2
+updates:
+  # Modulo sitio, servidor principal y frontend.
+  - package-ecosystem: "maven"
+    directory: "/sitio"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencias"
+      - "seguridad"
+    commit-message:
+      prefix: "deps(sitio)"
+
+  # Modulo atacante, panel de captura de sesiones.
+  - package-ecosystem: "maven"
+    directory: "/atacante"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencias"
+      - "seguridad"
+    commit-message:
+      prefix: "deps(atacante)"
+
+  # Modulo servicio-interno, objetivo de la demostracion de SSRF.
+  - package-ecosystem: "maven"
+    directory: "/servicio-interno"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencias"
+      - "seguridad"
+    commit-message:
+      prefix: "deps(servicio-interno)"
+
+  # Acciones usadas en los flujos de trabajo de GitHub Actions.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencias"
+      - "ci"
+    commit-message:
+      prefix: "deps(actions)"
