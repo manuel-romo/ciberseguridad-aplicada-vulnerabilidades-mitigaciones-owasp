@@ -14,29 +14,35 @@ permissions:
   pages: write
   id-token: write
 
-# Permite un solo despliegue a la vez.
+# Un solo despliegue a la vez; si llega uno nuevo, cancela el anterior.
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Empaqueta la carpeta estatica como artefacto de Pages.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Obtener el codigo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Subir el contenido estatico
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "sitio/src/main/resources/static"
 
+  # Publica el artefacto generado en el trabajo anterior.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Desplegar
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
